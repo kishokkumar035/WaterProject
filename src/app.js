@@ -1,21 +1,25 @@
-
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
 
 const app = express();
 
+// Allow localhost in dev + any Vercel deployment URL in production
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
+  // Vercel preview and production URLs — allow all subdomains of vercel.app
+  /\.vercel\.app$/,
 ];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+      if (!origin) return callback(null, true); // allow non-browser requests
+      const allowed = allowedOrigins.some((o) =>
+        typeof o === "string" ? o === origin : o.test(origin)
+      );
+      if (allowed) return callback(null, true);
       return callback(new Error("Origin not allowed by CORS"));
     },
     credentials: true,
