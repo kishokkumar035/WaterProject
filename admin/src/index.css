@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #0A1F44;
+  background: #F0F7FF;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+
+button, a { cursor: pointer; }
+button { font: inherit; }
+
+/* Water-themed scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #E6F7FF; }
+::-webkit-scrollbar-thumb { background: #7FB3D5; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #008EBB; }
+
+/* Wave animation */
+@keyframes wave-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.wave-float { animation: wave-float 3s ease-in-out infinite; }
+
+/* Animated gradient for sidebar logo */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Ripple effect for buttons */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
