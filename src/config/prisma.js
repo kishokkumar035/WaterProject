@@ -1,14 +1,18 @@
 require("dotenv").config();
 
-const { PrismaPg } = require("@prisma/adapter-pg");
+const { neonConfig, Pool } = require("@neondatabase/serverless");
+const { PrismaNeon } = require("@prisma/adapter-neon");
 const { PrismaClient } = require("@prisma/client");
 
-const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL,
-});
+// Required for Neon serverless in Node.js environments (non-edge)
+const ws = require("ws");
+neonConfig.webSocketConstructor = ws;
 
-const prisma = new PrismaClient({
-    adapter,
-});
+const connectionString = process.env.DATABASE_URL;
+
+const pool = new Pool({ connectionString });
+const adapter = new PrismaNeon(pool);
+
+const prisma = new PrismaClient({ adapter });
 
 module.exports = prisma;
